@@ -3,5 +3,6 @@ export enum ButtonType {
   Secondary = 'secondary',
   Danger = 'danger',
   Subtle = 'subtle',
-  Icon = 'icon'
+  Icon = 'icon',
+  Nav = 'nav'
 }

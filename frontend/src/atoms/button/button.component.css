@@ -9,31 +9,24 @@
   gap: 8px;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease-in-out;
   box-sizing: border-box;
   white-space: nowrap;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 2px;
 }
 
 /* Primary */
 .btn-primary {
   background-color: var(--text-main);
   color: var(--bg-main);
-  border: none;
+  border: 1px solid var(--text-main);
   padding: 10px 24px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 .btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: transparent;
+  color: var(--text-main);
 }
 
 /* Secondary */
@@ -42,11 +35,9 @@
   border: 1px solid var(--border-color);
   color: var(--text-main);
   padding: 10px 24px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 .btn-secondary:hover {
+  border-color: var(--text-main);
   background: var(--bg-hover);
 }
 
@@ -56,24 +47,19 @@
   border: 1px solid var(--accent-red-text);
   color: var(--accent-red-text);
   padding: 10px 24px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 .btn-danger:hover {
-  background: color-mix(in srgb, var(--accent-red-text) 10%, transparent);
+  background: var(--accent-red-text);
+  color: var(--bg-main);
 }
 
 /* Subtle */
 .btn-subtle {
   background: none;
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-main);
-  opacity: 0.6;
+  opacity: 0.7;
   padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 .btn-subtle:hover {
   opacity: 1;
@@ -83,15 +69,38 @@
 /* Icon (for icon only buttons like back button) */
 .btn-icon {
   background: none;
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-main);
-  opacity: 0.5;
+  opacity: 0.6;
   padding: 8px;
-  border-radius: 50%;
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: 2px;
 }
 .btn-icon:hover {
   opacity: 1;
+  border: 1px solid var(--border-color);
   background: var(--bg-hover);
+}
+
+/* Nav */
+.btn-nav {
+  padding: 8px 0;
+  opacity: 0.25;
+  background: none;
+  border-radius: 0;
+  border: 1px solid transparent;
+  color: var(--text-main);
+  font-weight: 600;
+}
+.btn-nav:hover {
+  opacity: 0.7;
+}
+:host(.active) .btn-nav {
+  opacity: 1;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-style: dashed;
 }

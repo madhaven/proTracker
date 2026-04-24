@@ -1,7 +1,7 @@
 <nav class="header-nav">
   @for (item of navItems; track item.link) {
     <pt-button
-      [type]="ButtonType.Subtle"
+      [type]="ButtonType.Nav"
       [routerLink]="[item.link]"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{exact: false}">
