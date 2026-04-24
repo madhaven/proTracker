@@ -1,7 +1,5 @@
 .task-detail-container {
-  padding: 24px;
-  max-width: 800px;
-  margin: 0 auto;
+  color: var(--text-main);
 }
 
 .back-btn {
@@ -77,6 +75,15 @@
   font-size: 1rem;
   color: var(--text-main);
   font-weight: 500;
+}
+
+.meta-value.link {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.meta-value.link:hover {
+  color: var(--text-muted);
 }
 
 .danger-text .meta-value {

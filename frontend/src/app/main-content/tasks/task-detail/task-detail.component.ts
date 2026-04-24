@@ -61,6 +61,10 @@ export class TaskDetailComponent {
     return this.goalService.getGoalById(goalId)?.title;
   }
 
+  navigateToGoal(goalId: string): void {
+    this.router.navigate([AppRouterLinks.GoalDetail, goalId]);
+  }
+
   goBack(): void {
     this.location.back();
   }

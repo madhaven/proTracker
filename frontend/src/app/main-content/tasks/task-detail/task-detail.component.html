@@ -40,7 +40,7 @@
         @if (t.goalId) {
           <div class="meta-item" [style.view-transition-name]="'goal-' + t.goalId">
             <span class="meta-label">Associated Goal</span>
-            <span class="meta-value">{{ getGoalName(t.goalId) }}</span>
+            <span class="meta-value link" (click)="navigateToGoal(t.goalId)" (keypress)="navigateToGoal(t.goalId)">{{ getGoalName(t.goalId) }}</span>
           </div>
         }
       </div>
