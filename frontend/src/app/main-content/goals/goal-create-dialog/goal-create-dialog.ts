@@ -27,7 +27,7 @@ export class GoalDialog implements AfterViewInit {
   readonly goalForm = new FormGroup({
     title: new FormControl('', Validators.required),
     description: new FormControl(''),
-    targetDate: new FormControl('', Validators.required),
+    targetDate: new FormControl(''),
   });
 
   ngAfterViewInit(): void {
@@ -37,9 +37,13 @@ export class GoalDialog implements AfterViewInit {
   addGoal(): void {
     if (this.goalForm.invalid) return;
     const val = this.goalForm.value;
-
+    
     this.utils.transition(this.appRef, () => {
-      this.goalService.addGoal(val.title!, val.description || '', val.targetDate!);
+      this.goalService.addGoal(
+        val.title!,
+        val.description ? val.description : undefined,
+        val.targetDate ? new Date(val.targetDate) : undefined
+      );
     });
 
     this.handleClose.emit();

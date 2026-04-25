@@ -1,16 +1,17 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { GoalStats, Task, TaskStatus, TaskToggleRequest, TaskUpdateRequest } from '@models';
-import { HabitService, ApiService } from '@services';
+import { HabitService, ApiService, UtilService } from '@services';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TaskService {
-  private readonly habitService = inject(HabitService);
   private readonly api = inject(ApiService);
+  private readonly habitService = inject(HabitService);
+  private readonly utils = inject(UtilService);
+  private readonly tasksResource = this.api.getResource<Task[]>('/task');
 
-  private readonly tasksResource = this.api.getResource<any>('/task');
   readonly tasks = computed<Task[]>(() => {
     var rawTasks = this.tasksResource.value();
     if (!rawTasks) { return []; }
@@ -22,11 +23,11 @@ export class TaskService {
     })) as Task[];
   });
 
-  async addTask(title: string, goalId: string | null = null, date: string | null = null): Promise<void> {
+  async addTask(title: string, goalId: string | null = null, date?: Date): Promise<void> {
     const request = {
-      goalId: goalId,
+      goalId: goalId || null,
       title: title,
-      createdOn: new Date().toISOString(),
+      createdOn: this.utils.offsetFormattedDate(new Date()),
       completeBy: date,
       status: TaskStatus.Pending
     };
@@ -44,7 +45,7 @@ export class TaskService {
     const taskUpdateRequest: TaskToggleRequest = {
       TaskId: taskId, 
       Status: newStatus,
-      Time: new Date()
+      Time: this.utils.offsetFormattedDate(new Date())
     };
 
     this.optimisticUpdate((ts: Task[]) => {
@@ -120,7 +121,8 @@ export class TaskService {
   }
 
   async generateHabitTasks(): Promise<void> {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${(today.getMonth() + 1).toString().padStart(2, '0')}-${today.getDate().toString().padStart(2, '0')}`;
     const currentTasks = this.tasks();
 
     const newTasksToCreate = this.habitService.habits()
@@ -136,7 +138,7 @@ export class TaskService {
         Title: habit.title,
         Status: TaskStatus.Pending,
         HabitId: habit.id,
-        CreatedOn: new Date().toISOString()
+        CreatedOn: this.utils.offsetFormattedDate(new Date())
       }));
 
     if (newTasksToCreate.length > 0) {

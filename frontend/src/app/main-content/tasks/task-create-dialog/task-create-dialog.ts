@@ -47,9 +47,13 @@ export class TaskCreateDialog implements OnInit, AfterViewInit {
   addTask(): void {
     if (this.taskForm.invalid) return;
     const val = this.taskForm.value;
-
+    
     this.utils.transition(this.appRef, () => {
-      this.taskService.addTask(val.title!, val.goalId || null, val.date || null);
+      this.taskService.addTask(
+        val.title!,
+        val.goalId ? val.goalId : undefined,
+        val.date ? new Date(val.date) : undefined
+      );
     });
 
     this.handleClose.emit();

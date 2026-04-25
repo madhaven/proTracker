@@ -1,6 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { Goal } from '@models';
-import { ApiService } from '@services';
+import { ApiService, UtilService } from '@services';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({
@@ -8,6 +8,7 @@ import { firstValueFrom } from 'rxjs';
 })
 export class GoalService {
   private readonly api = inject(ApiService);
+  private readonly utils = inject(UtilService);
   private readonly goalsResource = this.api.getResource<Goal[]>('/goal');
 
   readonly goals = computed(() => {
@@ -15,12 +16,12 @@ export class GoalService {
     return rawGoals.map((g: any) => ({ ...g, id: String(g.id) })) as Goal[];
   });
 
-  async addGoal(title: string, description: string, targetDate: string) {
+  async addGoal(title: string, description?: string, targetDate?: Date) {
     const newGoal = {
-      title,
-      description,
-      dateAdded: new Date().toISOString(),
-      dateTarget: new Date(targetDate).toISOString(),
+      title: title,
+      description: description || null,
+      dateAdded: this.utils.offsetFormattedDate(new Date()),
+      dateTarget: targetDate ? this.utils.offsetFormattedDate(targetDate) : null,
     };
     await firstValueFrom(this.api.post<Goal>('/goal', newGoal));
     this.goalsResource.reload();

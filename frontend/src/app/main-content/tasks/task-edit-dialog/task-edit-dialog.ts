@@ -86,8 +86,8 @@ export class TaskEditDialog implements OnInit, AfterViewInit {
       title: val.title,
       status: t.taskStatus,
       goalId: val.goalId ? Number(val.goalId) : null,
-      completeBy: val.dueDate,
-      completedOn: t.completedOn,
+      completeBy: val.dueDate ? this.utils.offsetFormattedDate(val.dueDate) : null,
+      completedOn: t.completedOn ? this.utils.offsetFormattedDate(t.completedOn) : null,
     };
 
     this.isLoading.set(true);

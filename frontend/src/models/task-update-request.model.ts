@@ -5,6 +5,6 @@ export interface TaskUpdateRequest {
     goalId: number | null;
     title: string;
     status: TaskStatus;
-    completeBy: Date | string | null;
-    completedOn: Date | string | null;
+    completeBy: string | null;
+    completedOn: string | null;
 }

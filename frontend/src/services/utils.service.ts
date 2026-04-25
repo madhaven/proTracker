@@ -14,6 +14,21 @@ export class UtilService {
     return d.getTime();
   }
 
+  offsetFormattedDate(date: Date): string {
+    const tzOffset = date.getTimezoneOffset();
+
+    // Shift the time by the offset so that toISOString() outputs the local time values,
+    // then drop the 'Z'
+    const localISOTime = new Date(date.getTime() - tzOffset * 60000).toISOString().slice(0, -1);
+
+    const absOffset = Math.abs(tzOffset);
+    const hours = Math.floor(absOffset / 60).toString().padStart(2, '0');
+    const minutes = (absOffset % 60).toString().padStart(2, '0');
+    const sign = tzOffset > 0 ? '-' : '+';
+
+    return `${localISOTime}${sign}${hours}:${minutes}`;
+  }
+
   transition(appRef: ApplicationRef, uiOperation: () => void): void {
     if (isPlatformBrowser(this.platformId) && (document as any).startViewTransition) {
       (document as any).startViewTransition(() => {
