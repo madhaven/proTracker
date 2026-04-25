@@ -24,6 +24,11 @@
         <span class="trigger-text">Add a new task...</span>
       </div>
     </div>
+
+    <div class="actions">
+      <pt-button [type]="ButtonType.Subtle" (click)="openEditModal()" (keypress)="openEditModal()">Edit Goal</pt-button>
+      <pt-button [type]="ButtonType.Danger" (click)="deleteGoal()" (keypress)="deleteGoal()">Delete Goal</pt-button>
+    </div>
   } @else {
     <p>Goal not found.</p>
   }
@@ -32,4 +37,8 @@
 @if (showTaskDialog()) {
   <!-- TODO: move away to an appropriate location -->
   <pt-task-create-dialog [prefilledGoalId]="goalId" (handleClose)="closeTaskDialog()" />
+}
+
+@if (isEditModalOpen() && goal()) {
+  <pt-goal-edit-dialog [goal]="goal()!" (closed)="closeEditModal()" />
 }

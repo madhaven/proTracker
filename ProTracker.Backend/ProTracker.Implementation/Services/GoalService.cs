@@ -40,6 +40,7 @@ public class GoalService : IGoalService
         if (existingGoal == null) return false;
 
         existingGoal.Title = goal.Title;
+        existingGoal.Description = goal.Description;
         existingGoal.DateAdded = goal.DateAdded;
         existingGoal.DateCompleted = goal.DateCompleted;
         existingGoal.DateTarget = goal.DateTarget;

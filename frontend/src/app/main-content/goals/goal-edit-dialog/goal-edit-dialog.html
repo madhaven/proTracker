@@ -1,0 +1,30 @@
+<pt-modal (close)="onCancel()">
+  <form [formGroup]="goalForm" (ngSubmit)="updateGoal()" class="minimal-form">
+    <div class="input-container">
+      <input #titleInput type="text" formControlName="title" placeholder="What is your goal?" class="title-input" autocomplete="off">
+    </div>
+    
+    <div class="input-container">
+      <textarea formControlName="description" placeholder="Describe your goal..." class="description-input" rows="3"></textarea>
+    </div>
+    
+    <div class="metadata-row">
+      <div class="metadata-item">
+        <pt-svg [icon]="SvgIcon.Calendar" [size]="18" class="icon" />
+        <input type="date" [value]="goalForm.get('dateTarget')?.value | date:'yyyy-MM-dd'" (change)="onDateChange($event)" class="minimal-date">
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <pt-button [type]="ButtonType.Subtle" nativeType="button" (click)="onCancel()" (keypress)="onCancel()">Cancel</pt-button>
+      <pt-button [type]="ButtonType.Primary" nativeType="submit" [disabled]="isSaveDisabled()">
+        @if (isLoading()) {
+          <span class="loader"></span>
+          Saving...
+        } @else {
+          Save Changes
+        }
+      </pt-button>
+    </div>
+  </form>
+</pt-modal>

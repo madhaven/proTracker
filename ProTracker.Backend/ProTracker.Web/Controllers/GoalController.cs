@@ -81,6 +81,7 @@ public class GoalController : ControllerBase
         {
             Id = id,
             Title = goalUpdate.Title,
+            Description = goalUpdate.Description,
             DateAdded = goalUpdate.DateAdded,
             DateTarget = goalUpdate.DateTarget,
             DateCompleted = goalUpdate.DateCompleted
