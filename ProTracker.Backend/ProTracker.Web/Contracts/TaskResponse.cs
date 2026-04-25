@@ -4,7 +4,8 @@ public record TaskResponse
 {
     public int Id { get; set; }
     public int? GoalId { get; set; }
-    public required string Title { get; set; }
+    public string Title { get; set; }
+    public string? Description { get; set; }
     public TaskStatus TaskStatus { get; set; }
     public int Priority { get; set; }
 

@@ -74,6 +74,7 @@ public class TaskService : ITaskService
         if (existingTask == null) return false;
 
         existingTask.Title = task.Title;
+        existingTask.Description = task.Description;
         existingTask.GoalId = task.Goal?.Id;
         // existingTask.Status = task.TaskStatus.ToDbModel();
         existingTask.Priority = CalculateTaskPriority(existingTask.ToModel());

@@ -75,6 +75,7 @@ public static class Converters
         {
             Id = task.Id,
             Title = task.Title,
+            Description = task.Description,
             Status = task.TaskStatus.ToDbModel(),
             Priority = task.Priority,
             GoalId = task.Goal?.Id,
@@ -183,6 +184,7 @@ public static class Converters
         {
             Id = task.Id,
             Title = task.Title,
+            Description = task.Description,
             TaskStatus = task.Status.ToModel(),
             Priority = task.Priority,
             Goal = task.Goal?.ToModel(),

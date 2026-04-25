@@ -43,6 +43,7 @@ public class TaskController : ControllerBase
         var taskModel = new Models.Task
         {
             Title = createRequest.Title,
+            Description = createRequest.Description,
             TaskStatus = Models.TaskStatus.Pending,
             CreatedOn = createRequest.CreatedOn,
             CompleteBy = createRequest.CompleteBy,

@@ -27,6 +27,7 @@ public static class Converters
         {
             Id = id,
             Title = taskUpdateRequest.Title,
+            Description = taskUpdateRequest.Description,
             TaskStatus = taskUpdateRequest.Status.ToModel(),
             Priority = 0,
             CreatedOn = new DateTimeOffset(),
@@ -54,6 +55,7 @@ public static class Converters
         return new TaskResponse
         {
             Title = task.Title,
+            Description = task.Description,
             Id = task.Id, // TODO GUID
             GoalId = task.Goal?.Id,
             TaskStatus = task.TaskStatus.ToContract(),

@@ -142,6 +142,9 @@ namespace ProTracker.Data.Migrations
                     b.Property<DateTimeOffset>("CreatedOn")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("GoalId")
                         .HasColumnType("INTEGER");
 
