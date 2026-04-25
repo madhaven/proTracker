@@ -40,7 +40,8 @@
   font-family: inherit;
   resize: none;
   line-height: 1.6;
-}
+  border-radius: 0;
+  }
 
 .description-input::placeholder {
   color: var(--text-muted);

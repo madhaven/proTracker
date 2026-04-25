@@ -8,7 +8,7 @@
       <div class="metadata-item">
         <pt-svg [icon]="SvgIcon.Folder" [size]="18" class="icon" />
         <select formControlName="goalId" class="minimal-select">
-          <option value="">Inbox</option>
+          <option value="">Free Tasks</option>
           @for (goal of goals(); track goal.id) {
             <option [value]="goal.id">{{ goal.title }}</option>
           }
