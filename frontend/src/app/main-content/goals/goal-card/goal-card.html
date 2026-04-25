@@ -6,9 +6,9 @@
     <div class="goal-info">
       <h3 class="goal-item-title" (click)="navigateToGoal(goal().id)" (keypress)="navigateToGoal(goal().id)">{{ goal().title }}</h3>
       <div class="goal-meta">
-        @if (goal().dateTarget) {
+        @if (goal().completeBy) {
           <span class="target-label">Target</span>
-          <span class="target-label">{{ goal().dateTarget | date:'mediumDate' }}</span>
+          <span class="target-label">{{ goal().completeBy  | date:'mediumDate' }}</span>
         }
         <!-- <span class="dot">&middot;</span> -->
         <!-- <span>{{ stats().completed }}/{{ stats().total }} tasks</span> -->

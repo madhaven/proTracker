@@ -82,7 +82,7 @@ public class GoalController : ControllerBase
             Id = id,
             Title = goalUpdate.Title,
             Description = goalUpdate.Description,
-            DateAdded = goalUpdate.DateAdded,
+            DateAdded = DateTimeOffset.Now,
             DateTarget = goalUpdate.DateTarget,
             DateCompleted = goalUpdate.DateCompleted
         };

@@ -5,6 +5,7 @@ import { ModalComponent, SvgComponent, ButtonComponent } from '@atoms';
 import { Goal } from '@models';
 import { DatePipe } from '@angular/common';
 import { SvgIcon, ButtonType } from '@constants';
+import { GoalUpdateRequest } from '@models/goal-update-request.model';
 
 @Component({
   selector: 'pt-goal-edit-dialog',
@@ -39,8 +40,8 @@ export class GoalEditDialog implements OnInit, AfterViewInit {
     const goal = this.goal();
     this.goalForm.patchValue({
       title: goal.title,
-      description: goal.description || '',
-      dateTarget: goal.dateTarget ? new Date(goal.dateTarget) : null
+      description: goal.description || null,
+      dateTarget: goal.completeBy ? new Date(goal.completeBy) : null
     });
 
     this.initialFormValues = this.goalForm.getRawValue();
@@ -79,13 +80,11 @@ export class GoalEditDialog implements OnInit, AfterViewInit {
     
     const val = this.goalForm.getRawValue();
     const g = this.goal();
-    const updateRequest: Partial<Goal> = {
-      id: g.id,
+    const updateRequest: GoalUpdateRequest = {
       title: val.title,
       description: val.description || '',
-      dateTarget: val.dateTarget ? val.dateTarget.toISOString() : g.dateTarget,
-      dateAdded: g.dateAdded,
-      dateCompleted: g.dateCompleted
+      completeBy: val.dateTarget ? this.utils.offsetFormattedDate(val.dateTarget) : null,
+      completedOn: null // TODO
     };
 
     this.isLoading.set(true);

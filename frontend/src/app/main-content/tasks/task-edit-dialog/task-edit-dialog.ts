@@ -85,11 +85,11 @@ export class TaskEditDialog implements OnInit, AfterViewInit {
     const val = this.taskForm.getRawValue();
     const t = this.task();
     const updateRequest: TaskUpdateRequest = {
-      id: Number(t.id),
+      id: String(t.id),
       title: val.title,
       description: val.description,
       status: t.taskStatus,
-      goalId: val.goalId ? Number(val.goalId) : null,
+      goalId: val.goalId ? String(val.goalId) : null,
       completeBy: val.dueDate ? this.utils.offsetFormattedDate(val.dueDate) : null,
       completedOn: t.completedOn ? this.utils.offsetFormattedDate(t.completedOn) : null,
     };

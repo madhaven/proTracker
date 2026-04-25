@@ -1,5 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { Goal } from '@models';
+import { GoalUpdateRequest } from '@models/goal-update-request.model';
 import { ApiService, UtilService } from '@services';
 import { firstValueFrom } from 'rxjs';
 
@@ -34,7 +35,7 @@ export class GoalService {
 
   async updateGoal(
     goalId: string,
-    updatedGoal: Partial<Goal>
+    updatedGoal: GoalUpdateRequest
   ) {
     await firstValueFrom(this.api.put<Goal>(`/goal/${goalId}`, updatedGoal));
     this.goalsResource.reload();
