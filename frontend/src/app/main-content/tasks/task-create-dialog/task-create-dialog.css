@@ -28,6 +28,30 @@
   opacity: 0.4;
 }
 
+.description-container {
+  margin-top: -24px;
+}
+
+.description-input {
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0;
+  outline: none;
+  font-family: inherit;
+  resize: none;
+  line-height: 1.5;
+  border-radius: 0;
+}
+
+.description-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
 .metadata-row {
   display: flex;
   gap: 32px;

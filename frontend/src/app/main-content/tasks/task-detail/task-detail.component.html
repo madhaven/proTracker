@@ -21,6 +21,12 @@
         </h1>
       </div>
 
+      @if (t.description) {
+        <div class="task-description animate-in">
+          {{ t.description }}
+        </div>
+      }
+
       <div class="task-meta-grid">
         <div class="meta-item">
           <span class="meta-label">Created</span>

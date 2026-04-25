@@ -81,7 +81,7 @@ export class GoalEditDialog implements OnInit, AfterViewInit {
     const g = this.goal();
     const updateRequest: Partial<Goal> = {
       id: g.id,
-      title: val.title!,
+      title: val.title,
       description: val.description || '',
       dateTarget: val.dateTarget ? val.dateTarget.toISOString() : g.dateTarget,
       dateAdded: g.dateAdded,

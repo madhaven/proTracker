@@ -29,6 +29,7 @@ export class TaskCreateDialog implements OnInit, AfterViewInit {
 
   readonly taskForm = new FormGroup({
     title: new FormControl('', Validators.required),
+    description: new FormControl(''),
     goalId: new FormControl(''),
     date: new FormControl(''),
   });
@@ -52,7 +53,8 @@ export class TaskCreateDialog implements OnInit, AfterViewInit {
       this.taskService.addTask(
         val.title!,
         val.goalId ? val.goalId : undefined,
-        val.date ? new Date(val.date) : undefined
+        val.date ? new Date(val.date) : undefined,
+        val.description ? val.description : undefined
       );
     });
 

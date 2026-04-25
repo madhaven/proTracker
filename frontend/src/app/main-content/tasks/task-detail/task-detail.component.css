@@ -102,3 +102,12 @@
 .danger-title {
   color: var(--accent-red-text);
 }
+
+.task-description {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: -24px 0 48px 68px; /* Offset to align with title text */
+  max-width: 600px;
+  white-space: pre-wrap;
+}

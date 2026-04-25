@@ -33,6 +33,7 @@ export class TaskEditDialog implements OnInit, AfterViewInit {
   
   readonly taskForm = new FormGroup({
     title: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+    description: new FormControl<string | null>(null),
     goalId: new FormControl<string | null>(null),
     dueDate: new FormControl<Date | null>(null),
   });
@@ -41,6 +42,7 @@ export class TaskEditDialog implements OnInit, AfterViewInit {
     const task = this.task();
     this.taskForm.patchValue({
       title: task.title,
+      description: task.description || null,
       goalId: task.goalId || null,
       dueDate: task.completeBy ? new Date(task.completeBy) : null
     });
@@ -64,6 +66,7 @@ export class TaskEditDialog implements OnInit, AfterViewInit {
     };
     
     return normalize(currentValues.title) !== normalize(this.initialFormValues.title) ||
+           normalize(currentValues.description) !== normalize(this.initialFormValues.description) ||
            normalize(currentValues.goalId) !== normalize(this.initialFormValues.goalId) ||
            normalize(currentValues.dueDate) !== normalize(this.initialFormValues.dueDate);
   }
@@ -84,6 +87,7 @@ export class TaskEditDialog implements OnInit, AfterViewInit {
     const updateRequest: TaskUpdateRequest = {
       id: Number(t.id),
       title: val.title,
+      description: val.description,
       status: t.taskStatus,
       goalId: val.goalId ? Number(val.goalId) : null,
       completeBy: val.dueDate ? this.utils.offsetFormattedDate(val.dueDate) : null,

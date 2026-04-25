@@ -14,12 +14,13 @@ export class UtilService {
     return d.getTime();
   }
 
-  offsetFormattedDate(date: Date): string {
-    const tzOffset = date.getTimezoneOffset();
+  offsetFormattedDate(date: Date | string): string {
+    const d = typeof date === 'string' ? new Date(date) : date;
+    const tzOffset = d.getTimezoneOffset();
 
     // Shift the time by the offset so that toISOString() outputs the local time values,
     // then drop the 'Z'
-    const localISOTime = new Date(date.getTime() - tzOffset * 60000).toISOString().slice(0, -1);
+    const localISOTime = new Date(d.getTime() - tzOffset * 60000).toISOString().slice(0, -1);
 
     const absOffset = Math.abs(tzOffset);
     const hours = Math.floor(absOffset / 60).toString().padStart(2, '0');

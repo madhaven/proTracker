@@ -13,22 +13,28 @@ export class TaskService {
   private readonly tasksResource = this.api.getResource<Task[]>('/task');
 
   readonly tasks = computed<Task[]>(() => {
-    var rawTasks = this.tasksResource.value();
-    if (!rawTasks) { return []; }
-    return rawTasks.map((t: any) => ({
-      ...t,
-      id: String(t.id),
-      goalId: t.goalId ? String(t.goalId) : null,
-      habitId: t.habitId ? String(t.habitId) : null
-    })) as Task[];
+    const rawTasks = this.tasksResource.value();
+    return (rawTasks
+      ? rawTasks.map((t: any) => ({
+        ...t,
+        id: String(t.id),
+        goalId: t.goalId ? String(t.goalId) : null,
+        habitId: t.habitId ? String(t.habitId) : null,
+        createdOn: new Date(t.createdOn),
+        completeBy: t.completeBy ? new Date(t.completeBy) : null,
+        completedOn: t.completedOn ? new Date(t.completedOn) : null
+      }))
+      : []
+    ) as Task[]
   });
 
-  async addTask(title: string, goalId: string | null = null, date?: Date): Promise<void> {
+  async addTask(title: string, goalId?: string, targetDate?: Date, description?: string): Promise<void> {
     const request = {
       goalId: goalId || null,
       title: title,
+      description: description || null,
       createdOn: this.utils.offsetFormattedDate(new Date()),
-      completeBy: date,
+      completeBy: targetDate ? this.utils.offsetFormattedDate(targetDate) : null,
       status: TaskStatus.Pending
     };
 
@@ -66,6 +72,7 @@ export class TaskService {
         return {
           ...t,
           title: request.title,
+          description: request.description,
           taskStatus: request.status,
           goalId: request.goalId ? String(request.goalId) : null,
           completeBy: request.completeBy !== null && request.completeBy !== undefined ? new Date(request.completeBy) : null
@@ -163,6 +170,7 @@ export class TaskService {
     return {
       Id: task.id,
       Title: task.title,
+      Description: task.description,
       Status: task.taskStatus,
       CreatedOn: task.createdOn,
       CompleteBy: task.completeBy,
