@@ -5,11 +5,12 @@ import { TaskStatus } from '@models';
 import { AppRouterLinks, ButtonType } from '@constants';
 import { TaskCreateDialog } from '../../tasks/task-create-dialog/task-create-dialog';
 import { TaskCard } from '../../tasks/task-card/task-card';
+import { ButtonComponent } from '@atoms';
 
 @Component({
   selector: 'pt-goal-detail',
   standalone: true,
-  imports: [TaskCard, TaskCreateDialog],
+  imports: [TaskCard, TaskCreateDialog, ButtonComponent],
   templateUrl: './goal-detail.component.html',
   styleUrl: './goal-detail.component.css'
 })
@@ -44,5 +45,13 @@ export class GoalDetailComponent {
 
   closeTaskDialog() {
     this.showTaskDialog.set(false);
+  }
+
+  editGoal() {
+    
+  }
+
+  deleteGoal() {
+    
   }
 }

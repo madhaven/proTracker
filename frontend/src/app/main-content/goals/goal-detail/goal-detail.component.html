@@ -24,6 +24,11 @@
         <span class="trigger-text">Add a new task...</span>
       </div>
     </div>
+
+    <div class="actions">
+      <pt-button [type]="ButtonType.Subtle" (click)="editGoal()" (keypress)="editGoal()">Edit Goal</pt-button>
+      <pt-button [type]="ButtonType.Danger" (click)="deleteGoal()" (keypress)="deleteGoal()">Delete Goal</pt-button>
+    </div>
   } @else {
     <p>Goal not found.</p>
   }
