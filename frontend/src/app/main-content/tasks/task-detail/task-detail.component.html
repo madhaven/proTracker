@@ -50,12 +50,17 @@
       </div>
 
       <div class="actions">
-        <button class="delete-btn danger-btn" (click)="deleteTask()">Delete Task</button>
+        <button class="edit-btn action-btn" (click)="openEditModal()">Edit</button>
+        <button class="action-btn danger" (click)="deleteTask()">Delete Task</button>
       </div>
     </div>
   } @else {
     <div class="loading-state">
       <p>Loading task details...</p>
     </div>
+  }
+
+  @if (isEditModalOpen()) {
+    <pt-task-edit-dialog (close)="closeEditModal()" />
   }
 </div>

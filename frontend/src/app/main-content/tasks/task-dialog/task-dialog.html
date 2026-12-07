@@ -23,7 +23,14 @@
 
     <div class="dialog-actions">
       <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
-      <button type="submit" class="btn-save" [disabled]="taskForm.invalid">Save Task</button>
+      <button type="submit" class="btn-save" [disabled]="taskForm.invalid || isLoading()">
+        @if (isLoading()) {
+          <span class="loader"></span>
+          Saving...
+        } @else {
+          Save Task
+        }
+      </button>
     </div>
   </form>
 </pt-modal>

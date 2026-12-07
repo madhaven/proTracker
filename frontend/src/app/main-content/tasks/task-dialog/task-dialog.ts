@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, input, output, ElementRef, ViewChild, AfterViewInit, OnInit, ApplicationRef } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input, output, ElementRef, ViewChild, AfterViewInit, OnInit, ApplicationRef, signal } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import { TaskService, GoalService, UtilService } from '@services';
 import { ModalComponent } from '@atoms';
@@ -22,6 +22,7 @@ export class TaskDialog implements OnInit, AfterViewInit {
   readonly prefilledGoalId = input<string | null>(null);
   readonly goals = this.goalService.goals;
   readonly close = output<void>();
+  readonly isLoading = signal(false);
 
   readonly taskForm = new FormGroup({
     title: new FormControl('', Validators.required),
@@ -40,15 +41,22 @@ export class TaskDialog implements OnInit, AfterViewInit {
     setTimeout(() => { this.titleInput?.nativeElement?.focus(); }, 50);
   }
 
-  addTask(): void {
-    if (this.taskForm.invalid) return;
+  async addTask(): Promise<void> {
+    if (this.taskForm.invalid || this.isLoading()) return;
     const val = this.taskForm.value;
 
-    this.utils.transition(this.appRef, () => {
-      this.taskService.addTask(val.title!, val.goalId || null, val.date || null);
-    });
+    this.isLoading.set(true);
 
-    this.close.emit();
+    try {
+      await this.taskService.addTask(val.title!, val.goalId || null, val.date || null);
+      
+      this.utils.transition(this.appRef, () => {
+        this.close.emit();
+      });
+    } catch (error) {
+      console.error('Failed to add task:', error);
+      this.isLoading.set(false);
+    }
   }
 
   onCancel(): void {

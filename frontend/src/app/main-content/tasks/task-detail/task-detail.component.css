@@ -86,12 +86,13 @@
 .actions {
   display: flex;
   justify-content: flex-end;
+  gap: 12px;
 }
 
-.danger-btn {
+.action-btn {
   background: none;
-  border: 1px solid var(--accent-red-text);
-  color: var(--accent-red-text);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
   padding: 10px 20px;
   border-radius: 12px;
   font-size: 0.875rem;
@@ -100,7 +101,16 @@
   transition: all 0.2s;
 }
 
-.danger-btn:hover {
+.action-btn:hover {
+  background: color-mix(in srgb, var(--text-main) 5%, transparent);
+}
+
+.action-btn.danger {
+  border-color: var(--accent-red-text);
+  color: var(--accent-red-text);
+}
+
+.action-btn.danger:hover {
   background: color-mix(in srgb, var(--accent-red-text) 10%, transparent);
 }
 
