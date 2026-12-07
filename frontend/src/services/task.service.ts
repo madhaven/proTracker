@@ -12,14 +12,15 @@ export class TaskService {
 
   private readonly tasksResource = this.api.getResource<any>('/task');
   readonly tasks = computed<Task[]>(() => {
-    var rawTasks = this.tasksResource.value();
-    if (!rawTasks) { return []; }
-    return rawTasks.map((t: any) => ({
-      ...t,
-      id: String(t.id),
-      goalId: t.goalId ? String(t.goalId) : null,
-      habitId: t.habitId ? String(t.habitId) : null
-    })) as Task[];
+    const rawTasks = this.tasksResource.value();
+    return (rawTasks
+      ? rawTasks.map((t: any) => ({
+        ...t,
+        id: String(t.id),
+        goalId: t.goalId ? String(t.goalId) : null,
+        habitId: t.habitId ? String(t.habitId) : null }))
+      : []
+    ) as Task[]
   });
 
   async addTask(title: string, goalId: string | null = null, date: string | null = null): Promise<void> {

@@ -31,6 +31,14 @@ export class GoalService {
     this.goalsResource.reload();
   }
 
+  async updateGoal(
+    goalId: string,
+    updatedGoal: Partial<Goal>
+  ) {
+    await firstValueFrom(this.api.put<Goal>(`/goal/${goalId}`, updatedGoal));
+    this.goalsResource.reload();
+  }
+
   getGoalById(goalId: string): Goal | undefined {
     return this.goals().find(g => g.id === goalId);
   }
