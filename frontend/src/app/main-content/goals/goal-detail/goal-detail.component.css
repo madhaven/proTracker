@@ -36,6 +36,96 @@
   margin: 0;
 }
 
+/* Markdown specific styles */
+::ng-deep .markdown-content p {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+::ng-deep .markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+::ng-deep .markdown-content h1,
+::ng-deep .markdown-content h2,
+::ng-deep .markdown-content h3,
+::ng-deep .markdown-content h4,
+::ng-deep .markdown-content h5,
+::ng-deep .markdown-content h6 {
+  color: var(--text-main);
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+::ng-deep .markdown-content h1 { font-size: 1.5rem; }
+::ng-deep .markdown-content h2 { 
+  font-size: 1.25rem; 
+  border-bottom: 1px solid var(--border-color); 
+  padding-bottom: 0.3em; 
+}
+::ng-deep .markdown-content h3 { font-size: 1.1rem; }
+::ng-deep .markdown-content h4,
+::ng-deep .markdown-content h5,
+::ng-deep .markdown-content h6 { font-size: 1rem; }
+
+::ng-deep .markdown-content ul,
+::ng-deep .markdown-content ol {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-left: 2em;
+}
+
+::ng-deep .markdown-content li {
+  margin-bottom: 4px;
+}
+
+::ng-deep .markdown-content li + li {
+  margin-top: 0.25em;
+}
+
+::ng-deep .markdown-content a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+::ng-deep .markdown-content a:hover {
+  color: var(--text-main);
+}
+
+::ng-deep .markdown-content code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 85%;
+  background-color: color-mix(in srgb, var(--border-color) 40%, transparent);
+  border-radius: 6px;
+  padding: 0.2em 0.4em;
+}
+
+::ng-deep .markdown-content pre {
+  background-color: color-mix(in srgb, var(--border-color) 20%, transparent);
+  border-radius: 6px;
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+::ng-deep .markdown-content pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+::ng-deep .markdown-content blockquote {
+  margin: 0 0 16px;
+  padding: 0 1em;
+  color: var(--text-muted);
+  border-left: 0.25em solid var(--border-color);
+}
+
 .divider {
   height: 4px;
   border-top: 1px solid var(--border-color);

@@ -5,6 +5,7 @@ import { TaskStatus } from '@models';
 import { AppRouterLinks, ButtonType } from '@constants';
 import { TaskCreateDialog } from '../../tasks/task-create-dialog/task-create-dialog';
 import { TaskCard } from '../../tasks/task-card/task-card';
+import { parse } from 'marked';
 
 @Component({
   selector: 'pt-goal-detail',
@@ -27,6 +28,12 @@ export class GoalDetailComponent {
   readonly goal = computed(() => {
     if (!this.goalId) return undefined;
     return this.goalService.getGoalById(this.goalId);
+  });
+
+  readonly parsedDescription = computed(() => {
+    const g = this.goal();
+    if (!g?.description) return '';
+    return parse(g.description, { async: false }) as string;
   });
 
   readonly stats = computed(() => {

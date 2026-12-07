@@ -8,7 +8,7 @@
   @if (goal(); as g) {
     <div class="goal-header">
       <h1 class="goal-title">{{ g.title }}</h1>
-      <p class="goal-description">{{ g.description }}</p>
+      <div class="goal-description markdown-content" [innerHTML]="parsedDescription()"></div>
     </div>
 
     <div class="tasks-timeline">
