@@ -53,6 +53,10 @@
         <button class="delete-btn danger-btn" (click)="deleteTask()">Delete Task</button>
       </div>
     </div>
+
+    @if (isEditModalOpen()) {
+      <pt-task-edit-dialog [task]="t" (close)="closeEditModal()" />
+    }
   } @else {
     <div class="loading-state">
       <p>Loading task details...</p>
